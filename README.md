@@ -21,6 +21,8 @@ fs.readFileSync(__dirname+'/Arial.fnt', function(err, data) {
 
 The spec for the returned JSON object is [here](https://github.com/mattdesl/bmfont2json/wiki/JsonSpec). The input data should match the spec, see [test/Nexa Light-32.fnt](test/Nexa Light-32.fnt) for an example.
 
+Page filenames can be unquoted, as in `page id=0 file=./fonts/font.png`. Use double quotes around filenames containing spaces.
+
 ## See Also
 
 See [text-modules](https://github.com/mattdesl/text-modules) for related modules.

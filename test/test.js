@@ -51,6 +51,17 @@ test('should handle multipage fonts correctly', function(t) {
   })
 })
 
+test('should keep quoted and unquoted page filenames as strings', function(t) {
+  t.plan(1)
+  var font = [
+    'page id=0 file=./fonts/font.png',
+    'page file=2,3.png id=1',
+    'page id=2 file="sheet two.png"'
+  ].join('\n')
+
+  t.deepEqual(parse(font).pages, [ './fonts/font.png', '2,3.png', 'sheet two.png' ])
+})
+
 test('should handle tab chars from Glyphite', function(t) {
   t.plan(1)
   var file = path.join(__dirname, 'Glyphite.fnt')

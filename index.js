@@ -67,14 +67,15 @@ function splitLine(line, idx) {
         key: dt[0],
         data: ""
       })
-    } else if (i === line.length - 1) {
-      data[data.length - 1].data = parseData(dt[0])
     } else {
-      data[data.length - 1].data = parseData(dt[0])
-      data.push({
-        key: dt[1],
-        data: ""
-      })
+      var field = data[data.length - 1]
+      field.data = parseData(dt[0], key === 'page' && field.key === 'file')
+      if (i < line.length - 1) {
+        data.push({
+          key: dt[1],
+          data: ""
+        })
+      }
     }
   }
 
@@ -90,12 +91,14 @@ function splitLine(line, idx) {
   return out
 }
 
-function parseData(data) {
+function parseData(data, isPageFile) {
   if (!data || data.length === 0)
     return ""
 
   if (data.indexOf('"') === 0 || data.indexOf("'") === 0)
     return data.substring(1, data.length - 1)
+  if (isPageFile)
+    return data
   if (data.indexOf(',') !== -1)
     return parseIntList(data)
   return parseInt(data, 10)
